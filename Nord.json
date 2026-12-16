@@ -1,0 +1,15 @@
+{
+    "location":"Vaya",
+    "name":"Nord",
+    "ip":"192.168.0.89",
+    "port":554,
+    "url":"rtsp://%s:%d/user=admin&password=&channel=0&stream=1.sdp?real_stream",
+    "length":300,
+    "limit":"80G",
+    "limit_fast":"50G",
+    "upload":"no",
+    "hevc_encode":"yes",
+    "rtsp_transport":"tcp",
+    "motion_params":"-n 20 -m 35",
+    "verbose":"no"
+}
