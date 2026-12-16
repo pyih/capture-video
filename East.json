@@ -1,0 +1,15 @@
+{
+    "location":"Vaya",
+    "name":"East",
+    "ip":"192.168.0.200",
+    "port":554,
+    "url":"rtsp://%s:%d/user=admin&password=&channel=0&stream=1.sdp?real_stream",
+    "length":300,
+    "limit":"100G",
+    "limit_fast":"50G",
+    "upload":"no",
+    "hevc_encode":"yes",
+    "rtsp_transport":"tcp",
+    "motion_params":"-n 20 -m 35",
+    "verbose":"yes"
+}

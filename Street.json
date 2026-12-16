@@ -1,0 +1,15 @@
+{
+    "location":"Vaya",
+    "name":"Street",
+    "ip":"192.168.0.83",
+    "port":554,
+    "url":"rtsp://%s:%d/user=yyue_password=PwahyXrq_channel=0_stream=1&onvif=0.sdp?real_stream",
+    "length":120,
+    "limit":"150G",
+    "limit_fast":"100G",
+    "upload":"no",
+    "hevc_encode":"yes",
+    "rtsp_transport":"tcp",
+    "motion_params":"-n 20 -m 35 -5",
+    "verbose":"no"
+}

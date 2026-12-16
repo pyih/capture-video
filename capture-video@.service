@@ -1,0 +1,32 @@
+[Unit]
+Description=Camera capture for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Раскомментируйте и укажите пользователя, под которым должен работать сервис
+User=pyih
+Group=pyih
+
+WorkingDirectory=/opt/capture
+#EnvironmentFile=/opt/capture/capture-%i
+
+ExecStart=/usr/bin/python3 -O /opt/capture/capture_video.py -c %i.json
+
+Restart=on-failure
+RestartSec=5
+# Если скрипт корректно реагирует на Ctrl+C, а не на SIGTERM:
+#KillSignal=SIGINT
+
+# Вариант 1 (рекомендуется): логи в journald
+StandardOutput=journal
+StandardError=journal
+
+# Вариант 2: логи в файлы (как было в Makefile) — раскомментируйте
+#ExecStartPre=/bin/mkdir -p /var/log/capture
+#StandardOutput=append:/var/log/capture/%i.log
+#StandardError=append:/var/log/capture/%i.log
+
+[Install]
+WantedBy=multi-user.target

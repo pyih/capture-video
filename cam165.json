@@ -1,0 +1,15 @@
+{
+    "location":"Vaya",
+    "name":"Sanya",
+    "ip":"192.168.0.165",
+    "port":554,
+    "url":"rtsp://%s:%d/0/video1",
+    "length":300,
+    "limit":"50G",
+    "limit_fast":"10G",
+    "upload":"no",
+    "hevc_encode":"no",
+    "rtsp_transport":"tcp",
+    "motion_params":"-5 -n 100 -m 80",
+    "verbose":"yes"
+}
