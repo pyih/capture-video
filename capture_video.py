@@ -16,6 +16,7 @@ verbose = True
 global_path = "/home/storage"
 dailiy_pref = ".daily"
 fast_pref = "fast"
+VERSION="1.1.1"
 
 log.basicConfig(format="%(asctime)-15s %(levelname)s %(funcName)s: %(message)s", level=log.DEBUG)
 
@@ -103,15 +104,27 @@ def convert_size_pref(size):
     return int(size[:-1]) * ctab[pref]
 
 def get_oldest_file(path):
-    log.debug("Find oldest file by path %s" % (path))
-    list_of_files = os.listdir(path)
-    if len(list_of_files) > 1:
-        list_of_files = ["%s/%s" % (path, x) for x in list_of_files]
-        vids = [d for d in list_of_files if not os.path.isdir(d)]
-        oldest_file = os.path.abspath(min(vids, key=os.path.getctime))
-        return oldest_file
-    else:
+    log.debug("Find oldest file in %s", path)
+
+    try:
+        names = os.listdir(path)
+    except OSError as e:
+        log.warning("Cannot list %s: %s", path, e)
         return None
+
+    files = [os.path.join(path, n) for n in names
+             if os.path.isfile(os.path.join(path, n))]
+
+    if not files:
+        return None
+
+    def key(p):
+        try:
+            return os.path.getmtime(p)
+        except OSError:
+            return float("inf")
+
+    return os.path.abspath(min(files, key=key))
 
 def remove_oldest_file(path):
     log.debug("Remove oldest file by path %s" % (path))
@@ -338,6 +351,7 @@ def handle_exit(sig, frame):
 
 signal.signal(signal.SIGTERM, handle_exit)
 
+log.debug("Capture video script version: %s" % (VERSION))
 log.debug("Entering...")
 
 arguments = process_cmdline()
